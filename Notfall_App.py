@@ -12,8 +12,3 @@ class telefonnummer:
 
 
 
-
-
-nummer = telefonnummer()
-
-print(nummer.telefonnummer_ändern("49 32  33232 3232"))
