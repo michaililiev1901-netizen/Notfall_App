@@ -1,13 +1,17 @@
-class telefonnummer:
-    def telefonnummer_ändern(self, nummer: str) -> str:
-        nummer = nummer.replace(" ", "")
+class Termin:
+    """
+    Service zur Prüfung, ob ein Beratungstermin buchbar ist.
+    """
 
-        if nummer.startswith("49"):
-            return "0" + nummer[2:]
-        elif nummer.startswith("33"):
-            return "0" + nummer[2:]
-        else:
-            return nummer
+    def ist_termin_verfuegbar(self, wochentag: str, uhrzeit: int) -> bool:
+
+        if wochentag.lower() in ["samstag", "sonntag"]:
+            return False
+
+        if uhrzeit < 8 or uhrzeit > 16:
+            return False
+
+        return True
 
 
 

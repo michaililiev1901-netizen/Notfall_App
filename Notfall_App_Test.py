@@ -1,22 +1,20 @@
 import unittest
-from Notfall_App import telefonnummer
+from Notfall_App import Termin
 
-class Test_telefonnummer(unittest.TestCase):
+
+class TestTerminService(unittest.TestCase):
+
     def setUp(self):
-        self.telefonnummer = telefonnummer()
+        self.service = Termin()
 
-    def test_ohne_leerzeichen(self):
-        self.assertEqual(self.telefonnummer.telefonnummer_ändern(" 0170 1234567 "), "01701234567")
+    def test_termin_ist_werktag(self):
+        self.assertTrue(self.service.ist_termin_verfuegbar("Montag", 10))
 
+    def test_termin_ist_wochenende(self):
+        self.assertFalse(self.service.ist_termin_verfuegbar("Samstag", 11))
 
-    def test_49_entfernen(self):
-        self.assertEqual(self.telefonnummer.telefonnummer_ändern("49 170 1234567"), "01701234567")
+    def test_termin_zu_frueh(self):
+        self.assertFalse(self.service.ist_termin_verfuegbar("Dienstag", 7))
 
-    def test_33_entfernen(self):
-        self.assertEqual(self.telefonnummer.telefonnummer_ändern("33 170 1234567"), "01701234567")
-
-    def test_nummer_gleich(self):
-        self.assertEqual(self.telefonnummer.telefonnummer_ändern("01701234567"),"01701234567")
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_termin_zu_spaet(self):
+        self.assertFalse(self.service.ist_termin_verfuegbar("Mittwoch", 18))
